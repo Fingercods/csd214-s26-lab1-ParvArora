@@ -62,6 +62,8 @@ public class App {
     }
 
     public void addItem() {
+
+
         int choice = 0;
         while (choice != 99) {
             System.out.println("\nAdd an item\n");
@@ -69,6 +71,8 @@ public class App {
             System.out.println("2. Add Magazine");
             System.out.println("3. Add DiscMag");
             System.out.println("4. Add Ticket");
+            System.out.println("5. Add Gaming Mouse");
+            System.out.println("6. Add Gaming Keyboard");
             System.out.println("99. Exit");
 
             try {
@@ -87,6 +91,8 @@ public class App {
                 case 2: item = new Magazine(); break;
                 case 3: item = new DiscMag(); break;
                 case 4: item = new Ticket(); break;
+                case 5: item = new GamingMouse(); break;
+                case 6: item = new GamingKeyboard(); break;
                 default: System.out.println("Invalid selection."); continue;
             }
 
@@ -114,7 +120,10 @@ public class App {
             System.out.println("3. Magazines");
             System.out.println("4. DiscMags");
             System.out.println("5. Tickets");
+            System.out.println("6. Gaming Mouse");
+            System.out.println("7. Gaming Keyboard");
             System.out.println("99. Exit");
+
 
             try {
                 String line = input.nextLine();
@@ -133,6 +142,8 @@ public class App {
                 case 3: filter = Magazine.class; break;
                 case 4: filter = DiscMag.class; break;
                 case 5: filter = Ticket.class; break;
+                case 6: filter = GamingMouse.class; break;
+                case 7: filter = GamingKeyboard.class; break;
                 default: System.out.println("Invalid selection."); continue;
             }
 
@@ -272,5 +283,16 @@ public class App {
             t.price = faker.number().randomDouble(2, 50, 150);
             addItem(t);
         }
+        GamingMouse gm = new GamingMouse(
+                faker.company().name(),
+                faker.number().numberBetween(800, 16000)
+        );
+        addItem(gm);
+
+        GamingKeyboard gk = new GamingKeyboard(
+                faker.company().name(),
+                faker.options().option("Red Switch", "Blue Switch", "Brown Switch")
+        );
+        addItem(gk);
     }
 }
