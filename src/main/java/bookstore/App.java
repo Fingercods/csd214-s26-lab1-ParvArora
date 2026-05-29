@@ -16,6 +16,7 @@ public class App {
     public void run() {
         populate();
         int choice = 0;
+
         while (choice != 99) {
             System.out.println("\n***********************");
             System.out.println(" 1. Add Items");
@@ -37,34 +38,20 @@ public class App {
             }
 
             switch (choice) {
-                case 1:
-                    addItem();
-                    break;
-                case 2:
-                    editItem();
-                    break;
-                case 3:
-                    deleteItem();
-                    break;
-                case 4:
-                    sellItem();
-                    break;
-                case 5:
-                    listAny();
-                    break;
-                case 99:
-                    // Exit
-                    break;
-                default:
-                    System.out.println("Invalid choice.");
+                case 1 -> addItem();
+                case 2 -> editItem();
+                case 3 -> deleteItem();
+                case 4 -> sellItem();
+                case 5 -> listAny();
+                case 99 -> { }
+                default -> System.out.println("Invalid choice.");
             }
         }
     }
 
     public void addItem() {
-
-
         int choice = 0;
+
         while (choice != 99) {
             System.out.println("\nAdd an item\n");
             System.out.println("1. Add Book");
@@ -86,19 +73,22 @@ public class App {
             if (choice == 99) return;
 
             SaleableItem item = null;
-            switch(choice) {
-                case 1: item = new Book(); break;
-                case 2: item = new Magazine(); break;
-                case 3: item = new DiscMag(); break;
-                case 4: item = new Ticket(); break;
-                case 5: item = new GamingMouse(); break;
-                case 6: item = new GamingKeyboard(); break;
-                default: System.out.println("Invalid selection."); continue;
+
+            switch (choice) {
+                case 1 -> item = new Book();
+                case 2 -> item = new Magazine();
+                case 3 -> item = new DiscMag();
+                case 4 -> item = new Ticket();
+                case 5 -> item = new GamingMouse();
+                case 6 -> item = new GamingKeyboard();
+                default -> {
+                    System.out.println("Invalid selection.");
+                    continue;
+                }
             }
 
-            if(item instanceof Editable) {
-                // PASS THE SHARED SCANNER
-                ((Editable)item).initialize(this.input);
+            if (item instanceof Editable) {
+                ((Editable) item).initialize(this.input);
             }
 
             addItem(item);
@@ -111,6 +101,7 @@ public class App {
 
     public void listAny() {
         int choice = 0;
+
         while (choice != 99) {
             System.out.println("\nAll Items");
             System.out.println("-----------");
@@ -124,7 +115,6 @@ public class App {
             System.out.println("7. Gaming Keyboard");
             System.out.println("99. Exit");
 
-
             try {
                 String line = input.nextLine();
                 if (line.trim().isEmpty()) continue;
@@ -136,27 +126,30 @@ public class App {
             if (choice == 99) return;
 
             Class<?> filter = null;
-            switch(choice) {
-                case 1: filter = null; break;
-                case 2: filter = Book.class; break;
-                case 3: filter = Magazine.class; break;
-                case 4: filter = DiscMag.class; break;
-                case 5: filter = Ticket.class; break;
-                case 6: filter = GamingMouse.class; break;
-                case 7: filter = GamingKeyboard.class; break;
-                default: System.out.println("Invalid selection."); continue;
+
+            switch (choice) {
+                case 1 -> filter = null;
+                case 2 -> filter = Book.class;
+                case 3 -> filter = Magazine.class;
+                case 4 -> filter = DiscMag.class;
+                case 5 -> filter = Ticket.class;
+                case 6 -> filter = GamingMouse.class;
+                case 7 -> filter = GamingKeyboard.class;
+                default -> {
+                    System.out.println("Invalid selection.");
+                    continue;
+                }
             }
 
             for (SaleableItem i : items) {
                 boolean show = false;
+
                 if (filter == null) {
                     show = true;
-                } else {
-                    if (filter == Magazine.class && i instanceof DiscMag) {
-                        show = false;
-                    } else if (filter.isInstance(i)) {
-                        show = true;
-                    }
+                } else if (filter == Magazine.class && i instanceof DiscMag) {
+                    show = false;
+                } else if (filter.isInstance(i)) {
+                    show = true;
                 }
 
                 if (show) {
@@ -172,14 +165,17 @@ public class App {
 
     public void editItem() {
         System.out.println("Select item index to edit (0 to " + (items.size() - 1) + "):");
-        for(int i=0; i<items.size(); i++) {
+
+        for (int i = 0; i < items.size(); i++) {
             System.out.println(i + ". " + items.get(i));
         }
 
         try {
             int idx = Integer.parseInt(input.nextLine().trim());
+
             if (idx >= 0 && idx < items.size()) {
                 SaleableItem item = items.get(idx);
+
                 if (item instanceof Editable) {
                     editItem((Editable) item);
                 } else {
@@ -192,17 +188,19 @@ public class App {
     }
 
     public void editItem(Editable item) {
-        // PASS THE SHARED SCANNER
         item.edit(this.input);
     }
 
     public void deleteItem() {
         System.out.println("Select item index to delete:");
-        for(int i=0; i<items.size(); i++) {
+
+        for (int i = 0; i < items.size(); i++) {
             System.out.println(i + ". " + items.get(i));
         }
+
         try {
             int idx = Integer.parseInt(input.nextLine().trim());
+
             if (idx >= 0 && idx < items.size()) {
                 items.remove(idx);
                 System.out.println("Item deleted.");
@@ -214,11 +212,14 @@ public class App {
 
     public void sellItem() {
         System.out.println("Select item index to sell:");
-        for(int i=0; i<items.size(); i++) {
+
+        for (int i = 0; i < items.size(); i++) {
             System.out.println(i + ". " + items.get(i));
         }
+
         try {
             int idx = Integer.parseInt(input.nextLine().trim());
+
             if (idx >= 0 && idx < items.size()) {
                 SaleableItem item = items.get(idx);
                 cashTill.sellItem(item);
@@ -234,7 +235,11 @@ public class App {
 
     public SaleableItem findItem(SaleableItem item) {
         int index = items.indexOf(item);
-        if (index != -1) return items.get(index);
+
+        if (index != -1) {
+            return items.get(index);
+        }
+
         return null;
     }
 
@@ -247,52 +252,51 @@ public class App {
         Faker faker = new Faker();
 
         for (int i = 0; i < 2; i++) {
-            // Book
             Book b = new Book(
                     faker.book().author(),
                     faker.book().title(),
-                    faker.number().randomDouble(2, 10, 50), // Price
-                    faker.number().numberBetween(1, 20)     // Copies
+                    faker.number().randomDouble(2, 10, 50),
+                    faker.number().numberBetween(1, 20)
             );
             addItem(b);
 
-            // Magazine
             Magazine m = new Magazine(
-                    faker.number().numberBetween(100, 500), // Order Qty
-                    faker.date().past(30, TimeUnit.DAYS),   // Date
-                    faker.book().title() + " Monthly",      // Title
-                    faker.number().randomDouble(2, 5, 15),  // Price
-                    faker.number().numberBetween(5, 50)     // Copies
+                    faker.number().numberBetween(100, 500),
+                    faker.date().past(30, TimeUnit.DAYS),
+                    faker.book().title() + " Monthly",
+                    faker.number().randomDouble(2, 5, 15),
+                    faker.number().numberBetween(5, 50)
             );
             addItem(m);
 
-            // DiscMag
             DiscMag dm = new DiscMag(
-                    faker.bool().bool(),                    // Has Disc
-                    faker.number().numberBetween(50, 200),  // Order Qty
-                    faker.date().past(60, TimeUnit.DAYS),   // Date
-                    "Tech Disc: " + faker.app().name(),     // Title
-                    faker.number().randomDouble(2, 10, 25), // Price
-                    faker.number().numberBetween(5, 30)     // Copies
+                    faker.bool().bool(),
+                    faker.number().numberBetween(50, 200),
+                    faker.date().past(60, TimeUnit.DAYS),
+                    "Tech Disc: " + faker.app().name(),
+                    faker.number().randomDouble(2, 10, 25),
+                    faker.number().numberBetween(5, 30)
             );
             addItem(dm);
 
-            // Ticket
             Ticket t = new Ticket();
-            t.description = "Concert: " + faker.rockBand().name();
-            t.price = faker.number().randomDouble(2, 50, 150);
+            t.setDescription("Concert: " + faker.rockBand().name());
+            t.setPrice(faker.number().randomDouble(2, 50, 150));
             addItem(t);
         }
-        GamingMouse gm = new GamingMouse(
-                faker.company().name(),
-                faker.number().numberBetween(800, 16000)
-        );
-        addItem(gm);
 
-        GamingKeyboard gk = new GamingKeyboard(
-                faker.company().name(),
-                faker.options().option("Red Switch", "Blue Switch", "Brown Switch")
-        );
-        addItem(gk);
+        for (int i = 0; i < 2; i++) {
+            GamingMouse gm = new GamingMouse(
+                    faker.company().name(),
+                    faker.number().numberBetween(800, 16000)
+            );
+            addItem(gm);
+
+            GamingKeyboard gk = new GamingKeyboard(
+                    faker.company().name(),
+                    faker.options().option("Red Switch", "Blue Switch", "Brown Switch")
+            );
+            addItem(gk);
+        }
     }
 }

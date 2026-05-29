@@ -100,3 +100,41 @@ src/
             └── bookstore/
                 └── pojos/              # Unit Tests
 ```
+---
+
+# Lab 1: Analysis
+
+## Problem Statement
+
+For this lab I created a gaming accessories store. The store sells items like gaming keyboards and gaming mice. Every product has basic information like title, price, and description. Gaming products also have extra details like brand, DPI, and switch type.
+
+## Noun / Verb Table
+
+| Nouns           | Use            |
+| --------------- | -------------- |
+| Product         | Base class     |
+| GamingAccessory | Parent class   |
+| GamingKeyboard  | Child class    |
+| GamingMouse     | Child class    |
+| Brand           | Field          |
+| DPI             | Mouse field    |
+| SwitchType      | Keyboard field |
+
+| Verbs   | Method       |
+| ------- | ------------ |
+| Add     | initialize() |
+| Edit    | edit()       |
+| Sell    | sellItem()   |
+| Display | toString()   |
+
+## Synonyms
+
+| Word    | Synonym        |
+| ------- | -------------- |
+| Product | Item           |
+| Brand   | Manufacturer   |
+| Mouse   | Pointer device |
+
+## AI Use Statement
+
+I used ChatGPT to help me understand the lab requirements and improve my README and class structure. I reviewed the suggestions before adding them to my project.

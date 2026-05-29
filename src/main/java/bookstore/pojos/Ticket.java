@@ -3,8 +3,17 @@ package bookstore.pojos;
 import java.util.Scanner;
 
 public class Ticket extends Product {
-    public String description = "";
-    public double price = 0.0;
+
+    private String description = "";
+    private double price = 0.0;
+
+    public Ticket() {
+    }
+
+    public Ticket(String description, double price) {
+        this.description = description;
+        this.price = price;
+    }
 
     @Override
     public void sellItem() {
@@ -34,8 +43,27 @@ public class Ticket extends Product {
         this.price = getInput(input, this.price);
     }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public double getPriceValue() {
+        return price;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
     @Override
     public String toString() {
-        return "Ticket{desc='" + description + "', price=" + price + "}";
+        return "Ticket{" +
+                "description='" + description + '\'' +
+                ", price=" + price +
+                "} " + super.toString();
     }
 }
